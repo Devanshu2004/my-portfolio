@@ -46,7 +46,7 @@ export default function Projects() {
           <SectionHead
             num="02 / Projects"
             title="Selected work"
-            lede="Newest first. Scroll through each one; the scene on the right is built from what the project actually does."
+            lede="Scroll through each one; the scene on the right is built from what the project actually does."
           />
         </div>
         {featuredProjects.map((p, i) => (
@@ -102,6 +102,7 @@ export default function Projects() {
                 </Link>
               </Reveal>
               {p.scene === "gambling" && <p className="chapter-note mono">Map locations and column heights are illustrative.</p>}
+              {p.scene === "stocks" && <p className="chapter-note mono">Screens show the demo market. The bars and predictions are illustrative.</p>}
             </div>
           </article>
         ))}

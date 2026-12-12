@@ -158,7 +158,7 @@ export default function ProjectPage({ project: p }: { project: Project }) {
                     <VideoFacade key={v.id} id={v.id} title={v.title} accent={p.accent} />
                   ))}
                   {p.images?.map((im) => (
-                    <figure key={im.src} className={im.src.endsWith(".jpg") ? "photo" : ""}>
+                    <figure key={im.src} className={im.shot ? `shot${im.wide ? " is-wide" : ""}` : im.src.endsWith(".jpg") ? "photo" : ""}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={im.src} alt={im.alt} loading="lazy" />
                       <figcaption>{im.caption}</figcaption>

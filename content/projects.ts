@@ -1,5 +1,5 @@
-export type SceneKey = "f1" | "patient" | "gambling" | "face" | "interview" | "flaw";
-export type MiniKey = "medallion" | "chain" | "survey" | "circuit" | "baseball" | "funnel";
+export type SceneKey = "f1" | "stocks" | "patient" | "gambling" | "face" | "interview" | "flaw";
+export type MiniKey = "medallion" | "chain" | "survey" | "circuit" | "baseball" | "funnel" | "interview";
 
 export type Num = { value: number; label: string; prefix?: string; suffix?: string; decimals?: number };
 
@@ -25,7 +25,7 @@ export type Project = {
   tech: string[];
   links?: { label: string; href: string }[];
   videos?: { id: string; title: string }[];
-  images?: { src: string; alt: string; caption: string }[];
+  images?: { src: string; alt: string; caption: string; shot?: boolean; wide?: boolean }[];
   privateNote?: string[];
   extras?: "f1";
 };
@@ -223,6 +223,80 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "dummy-stocks",
+    title: "Dummy Stocks",
+    short: "Trade real US stocks with imaginary money, and test price predictions fairly against the market.",
+    org: "Personal project",
+    role: "Designed and built by me, with the help of Claude Code",
+    period: "Dec 2026 – Present",
+    featured: true,
+    scene: "stocks",
+    accent: "#3E7C74",
+    summary:
+      "A stock market simulator that gives you $100,000 of imaginary money to buy and sell real US stocks and ETFs. Its research lab, in progress, takes price predictions from machine-learning models before the market moves, then draws the real price over them and scores every model.",
+    metrics: [
+      { value: "$100K", label: "imaginary starting money" },
+      { value: "24/7", label: "demo market, no sign-up" },
+      { value: "92", label: "automated tests" },
+    ],
+    tags: ["React", "TypeScript", "Python", "PostgreSQL", "REST API", "Machine Learning", "Finance"],
+    glance: {
+      what: "A trading simulator for real US stocks and ETFs, with a research lab for testing price-prediction models against the market.",
+      who: "Anyone who wants to learn investing without risking money, and me, as a fair test bench for my own time-series models.",
+      changed: "The trading simulator is live. The research lab is built and tested locally on simulated prices, and is not switched on in the live site yet.",
+      role: "I designed and built the simulator, the research API and the Python client, with the help of Claude Code.",
+    },
+    problem: [
+      "I wanted to learn how investing works without risking money. In Dummy Stocks you search stocks and ETFs, read line and candlestick charts from one day to five years, and buy or sell in dollars or fractional shares. Orders placed while the market is closed fill at the next opening price.",
+      "I also needed a fair way to test my own time-series models, including one that studies how other models’ predictions influence its own. A backtest can quietly look into the future, so the research lab accepts a live prediction only for price bars that have not opened yet.",
+      "It runs entirely on free services. A demo market of made-up companies is open around the clock with no sign-up, and real prices come through the visitor’s own free Alpaca key.",
+    ],
+    architecture: {
+      title: "From a prediction to a score",
+      steps: [
+        { label: "Read", detail: "Models read prices through a REST API or the Python client" },
+        { label: "Predict", detail: "Live predictions are accepted only for bars that have not opened" },
+        { label: "Lock", detail: "Predictions can’t be edited; backtests are scored separately" },
+        { label: "Compare", detail: "The real price is drawn over each prediction as the bars arrive" },
+        { label: "Score", detail: "Average error, RMSE, direction accuracy and range coverage, against a “price will not change” baseline" },
+      ],
+    },
+    numbers: [
+      { value: 92, label: "automated tests" },
+      { value: 121, label: "browser checks of wrong inputs" },
+      { value: 5, label: "years of chart history, down to one day" },
+    ],
+    decisions: [
+      {
+        chosen: "An append-only ledger, in whole cents and millionths of a share",
+        rejected: "Storing a running balance",
+        why: "The portfolio is always calculated from what actually happened, splits and dividends included, and rounding never drifts.",
+      },
+      {
+        chosen: "No accounts: the portfolio and Alpaca key stay in the browser",
+        rejected: "Sign-ups and tracking",
+        why: "The key is sent only to Alpaca, and only to read prices. No real orders are ever placed.",
+      },
+      {
+        chosen: "A “price will not change” baseline beside every model",
+        rejected: "Showing a model’s error on its own",
+        why: "An error means little until it is compared with the simplest possible guess.",
+      },
+      {
+        chosen: "One NYSE calendar, with holidays and half days",
+        rejected: "Assuming every weekday is a trading day",
+        why: "Orders, charts and scoring all have to agree on when the market is open.",
+      },
+    ],
+    images: [
+      { src: "/photos/dummy-stocks-novalt.webp", alt: "Dummy Stocks page for the made-up company Novalight Chips: a one-day price chart, a watchlist and a buy and sell panel", caption: "A stock page: price chart, watchlist and order panel", shot: true, wide: true },
+      { src: "/photos/dummy-stocks-portfolio.webp", alt: "Dummy Stocks home page showing a new imaginary portfolio of $100,000 in cash", caption: "Portfolio home, at the start with $100,000", shot: true },
+      { src: "/photos/dummy-stocks-markets.webp", alt: "Dummy Stocks markets page listing demo funds, biggest risers, biggest fallers and most traded", caption: "Markets. All screens show the demo: made-up companies, simulated prices", shot: true },
+    ],
+    tech: ["React 19", "TypeScript", "Vite", "React Router", "TradingView Lightweight Charts", "Netlify Functions", "PostgreSQL (Neon)", "Python", "Vitest", "Playwright", "Alpaca Market Data API"],
+    links: [{ label: "GitHub: dummy-stocks", href: "https://github.com/Devanshu2004/dummy-stocks" }],
+  },
+  {
     slug: "ai-face-generator",
     title: "AI Face Generator",
     short: "Text in, a talking AI interviewer out.",
@@ -269,54 +343,6 @@ export const projects: Project[] = [
     tech: ["Python", "Computer vision", "Attention U-Net", "Facial landmarks", "Neural networks"],
     videos: [{ id: "YgNQQnXV6bI", title: "AI Face Generator demo" }],
     links: [{ label: "GitHub: Face-Animator (phase-1 backend demo)", href: "https://github.com/Devanshu2004/Face-Animator" }],
-  },
-  {
-    slug: "ai-interview-system",
-    title: "AI Interview System",
-    short: "An end-to-end automated hiring pipeline, from job description to HR dashboard.",
-    org: "AQe Digital",
-    role: "Data Science Intern · AI/ML Engineer",
-    period: "Jan 2025 – Apr 2025",
-    featured: true,
-    scene: "interview",
-    accent: "#3E7C74",
-    summary:
-      "A product that automates hiring end to end: it writes the job description, shortlists candidates from their résumés, generates three interview rounds tailored to each candidate, conducts them with an AI interviewer, and watches for cheating with real-time gaze tracking backed by a vector database on Google Cloud.",
-    metrics: [
-      { value: "3", label: "tailored rounds" },
-      { value: "Real-time", label: "gaze tracking" },
-      { value: "End-to-end", label: "hiring pipeline" },
-    ],
-    tags: ["NLP", "Vector database", "Gaze tracking", "OpenAI API"],
-    glance: {
-      what: "An AI system that runs the hiring process from job description to final report.",
-      who: "Companies that receive large volumes of applications and run mass hiring.",
-      changed: "Shortlisting, interviewing and first-pass evaluation happen automatically, saving significant time for hiring teams.",
-      role: "I built the gaze-tracking vector database and the AI video interviewer (see AI Face Generator).",
-    },
-    problem: [
-      "Companies receive far more applications than they can interview. The AI Interview System automates the whole funnel while keeping the assessment fair, including detecting when a candidate is distracted or cheating.",
-    ],
-    architecture: {
-      title: "The hiring pipeline",
-      steps: [
-        { label: "Job description", detail: "Generated with the OpenAI API" },
-        { label: "Résumé shortlisting", detail: "NLTK keyword vectors checked against the JD" },
-        { label: "3 tailored rounds", detail: "Questions generated for each candidate" },
-        { label: "AI video interview", detail: "Deep-neural-network interviewer" },
-        { label: "Gaze tracking", detail: "Face calibration + Google Cloud vector database" },
-        { label: "HR dashboard", detail: "Results emailed to HR; data stored in MySQL" },
-      ],
-    },
-    numbers: [
-      { value: 3, label: "interview rounds tailored to each candidate" },
-      { value: 87, suffix: "%", label: "accuracy of the AI interviewer’s face model" },
-    ],
-    tech: ["Python", "OpenAI API", "NLTK", "MySQL", "Google Cloud", "Vector database", "Deep neural networks"],
-    videos: [{ id: "TWEC973jaQw", title: "AI Interview System demo" }],
-    privateNote: [
-      "I wasn’t permitted to share the product’s URL or code, which is why I made the demo video. It is also on LinkedIn, as a repost on my account and as a post by my team lead.",
-    ],
   },
   {
     slug: "machine-part-flaw-detection",
@@ -525,6 +551,55 @@ export const projects: Project[] = [
       },
     ],
     tech: ["Qualtrics XM", "Survey design", "Mixed methods", "Thematic coding", "People analytics"],
+  },
+  {
+    slug: "ai-interview-system",
+    title: "AI Interview System",
+    short: "An end-to-end automated hiring pipeline, from job description to HR dashboard.",
+    org: "AQe Digital",
+    role: "Data Science Intern · AI/ML Engineer",
+    period: "Jan 2025 – Apr 2025",
+    featured: false,
+    scene: "interview",
+    mini: "interview",
+    accent: "#3E7C74",
+    summary:
+      "A product that automates hiring end to end: it writes the job description, shortlists candidates from their résumés, generates three interview rounds tailored to each candidate, conducts them with an AI interviewer, and watches for cheating with real-time gaze tracking backed by a vector database on Google Cloud.",
+    metrics: [
+      { value: "3", label: "tailored rounds" },
+      { value: "Real-time", label: "gaze tracking" },
+      { value: "End-to-end", label: "hiring pipeline" },
+    ],
+    tags: ["NLP", "Vector database", "Gaze tracking", "OpenAI API"],
+    glance: {
+      what: "An AI system that runs the hiring process from job description to final report.",
+      who: "Companies that receive large volumes of applications and run mass hiring.",
+      changed: "Shortlisting, interviewing and first-pass evaluation happen automatically, saving significant time for hiring teams.",
+      role: "I built the gaze-tracking vector database and the AI video interviewer (see AI Face Generator).",
+    },
+    problem: [
+      "Companies receive far more applications than they can interview. The AI Interview System automates the whole funnel while keeping the assessment fair, including detecting when a candidate is distracted or cheating.",
+    ],
+    architecture: {
+      title: "The hiring pipeline",
+      steps: [
+        { label: "Job description", detail: "Generated with the OpenAI API" },
+        { label: "Résumé shortlisting", detail: "NLTK keyword vectors checked against the JD" },
+        { label: "3 tailored rounds", detail: "Questions generated for each candidate" },
+        { label: "AI video interview", detail: "Deep-neural-network interviewer" },
+        { label: "Gaze tracking", detail: "Face calibration + Google Cloud vector database" },
+        { label: "HR dashboard", detail: "Results emailed to HR; data stored in MySQL" },
+      ],
+    },
+    numbers: [
+      { value: 3, label: "interview rounds tailored to each candidate" },
+      { value: 87, suffix: "%", label: "accuracy of the AI interviewer’s face model" },
+    ],
+    tech: ["Python", "OpenAI API", "NLTK", "MySQL", "Google Cloud", "Vector database", "Deep neural networks"],
+    videos: [{ id: "TWEC973jaQw", title: "AI Interview System demo" }],
+    privateNote: [
+      "I wasn’t permitted to share the product’s URL or code, which is why I made the demo video. It is also on LinkedIn, as a repost on my account and as a post by my team lead.",
+    ],
   },
   {
     slug: "homerunhub-baseball",

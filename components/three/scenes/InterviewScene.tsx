@@ -8,7 +8,7 @@ import { ease, range, stage } from "../stageStore";
 import { useFaceData } from "./FaceScene";
 
 /**
- * 05 · AI Interview System
+ * AI Interview System
  * The AI interviewer sits in a call window. A candidate's head casts gaze rays onto a
  * screen where a heatmap builds up; tracking brackets flash red when the gaze leaves the
  * screen. Résumé cards break into dots that settle into an embedding cloud, and a job

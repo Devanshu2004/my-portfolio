@@ -155,6 +155,47 @@ function Funnel() {
   );
 }
 
+/** A tracked candidate whose gaze lands on a screen, then three interview rounds ticked off. */
+function Interview() {
+  return (
+    <svg viewBox="0 0 320 190" aria-hidden="true">
+      {["M34 56 V38 H52", "M110 38 H128 V56", "M128 114 V132 H110", "M52 132 H34 V114"].map((p, i) => (
+        <path key={p} className="draw" style={{ ["--len" as string]: 40, ...d(i * 120) }} d={p} fill="none" stroke="#3E7C74" strokeWidth="2" />
+      ))}
+      <circle cx="81" cy="74" r="17" fill="none" stroke="#1B2A41" strokeWidth="1.5" />
+      <path d="M50 124 C52 104 66 98 81 98 C96 98 110 104 112 124" fill="none" stroke="#1B2A41" strokeWidth="1.5" />
+      {Array.from({ length: 24 }, (_, i) => {
+        const x = i % 6;
+        const y = Math.floor(i / 6);
+        const heat = Math.abs(x - 3) + Math.abs(y - 1);
+        return (
+          <rect
+            key={i}
+            className="pop"
+            style={d(400 + i * 25)}
+            x={190 + x * 17}
+            y={46 + y * 17}
+            width={15}
+            height={15}
+            rx={2}
+            fill={heat === 0 ? "#C8553D" : heat === 1 ? "#3E7C74" : "rgba(27,42,65,0.12)"}
+          />
+        );
+      })}
+      <path className="draw" style={{ ["--len" as string]: 160, ...d(1100) }} d="M88 72 L241 70" fill="none" stroke="#C8553D" strokeWidth="1.5" />
+      {[0, 1, 2].map((i) => (
+        <g key={i} className="pop" style={d(1400 + i * 200)}>
+          <circle cx={200 + i * 42} cy={148} r={9} fill="#F4EFE6" stroke="#3E7C74" strokeWidth="1.5" />
+          <path d={`M${196 + i * 42} 148 l3 3 l6 -6`} fill="none" stroke="#3E7C74" strokeWidth="1.5" />
+        </g>
+      ))}
+      <text x={242} y={174} textAnchor="middle" fontSize="9" fontFamily="var(--font-mono)" fill="rgba(27,42,65,0.6)">
+        3 rounds
+      </text>
+    </svg>
+  );
+}
+
 export default function MiniArt({ kind }: { kind: MiniKey }) {
   switch (kind) {
     case "medallion":
@@ -169,5 +210,7 @@ export default function MiniArt({ kind }: { kind: MiniKey }) {
       return <Baseball />;
     case "funnel":
       return <Funnel />;
+    case "interview":
+      return <Interview />;
   }
 }

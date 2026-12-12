@@ -8,7 +8,7 @@ import { SceneProps, POINT_FRAG, driveCamera, snapCamera, rng } from "../shared"
 import { ease, range, stage } from "../stageStore";
 
 /**
- * 04 · AI Face Generator
+ * 05 · AI Face Generator
  * Particles stream in from every side and snap onto the 468 MediaPipe face landmarks
  * (plus points sampled across the mesh). A wireframe connects them, a shaded face fills
  * in with a rim glow, and the jaw moves through visemes as the face "speaks". A small

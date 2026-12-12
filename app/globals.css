@@ -950,10 +950,6 @@ main {
   box-shadow: var(--shadow);
   transition: border-color 0.3s, transform 0.5s var(--ease);
 }
-.mini-card:nth-child(4),
-.mini-card:nth-child(5) {
-  grid-column: span 3;
-}
 .mini-card:hover {
   border-color: var(--accent);
   transform: translateY(-4px);
@@ -1851,6 +1847,14 @@ a.talk:hover .talk-play {
 .media-grid figure.photo img {
   object-fit: cover;
 }
+.media-grid figure.shot img {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+.media-grid figure.is-wide {
+  grid-column: 1 / -1;
+}
 .media-grid figcaption {
   padding: 10px 14px;
   font-size: 0.82rem;
@@ -2179,9 +2183,7 @@ a.talk:hover .talk-play {
   .more-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .mini-card,
-  .mini-card:nth-child(4),
-  .mini-card:nth-child(5) {
+  .mini-card {
     grid-column: span 1;
   }
   .edu-grid,
